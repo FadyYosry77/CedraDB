@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CedarDB Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>CedarDB Console</h1>
+      <p>Distributed LSM-tree KV database with ShardFlow rebalancing</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="status-bar" aria-label="Connection controls">
+      <label class="api-input">
+        <span>API base URL</span>
+        <input id="apiBaseUrl" type="url" value="http://127.0.0.1:9100" spellcheck="false">
+      </label>
+      <button id="refreshButton" class="primary-button" type="button">Connect / Refresh</button>
+      <span id="healthBadge" class="status-badge muted">Not connected</span>
+    </section>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" type="button" data-tab="overview">Overview</button>
+      <button class="tab" type="button" data-tab="shards">Shards</button>
+      <button class="tab" type="button" data-tab="rebalance">Rebalance</button>
+      <button class="tab" type="button" data-tab="keys">Key Explorer</button>
+      <button class="tab" type="button" data-tab="logs">Logs</button>
+    </nav>
+
+    <section id="overview" class="panel active">
+      <div class="section-heading">
+        <h2>Overview</h2>
+        <button class="ghost-button" type="button" data-action="refresh-overview">Refresh</button>
+      </div>
+      <div id="summaryCards" class="summary-grid"></div>
+      <div id="nodeCards" class="node-grid"></div>
+    </section>
+
+    <section id="shards" class="panel">
+      <div class="section-heading">
+        <h2>Shards</h2>
+        <button class="ghost-button" type="button" data-action="refresh-shards">Refresh</button>
+      </div>
+
+      <div class="toolbar">
+        <label>
+          <span>Filter by node</span>
+          <input id="nodeFilter" type="text" placeholder="node1">
+        </label>
+        <button class="ghost-button" type="button" data-sort="size">Sort by size</button>
+        <button class="ghost-button" type="button" data-sort="keys">Sort by keys</button>
+        <button class="ghost-button" type="button" id="clearShardFilter">Clear filter</button>
+      </div>
+
+      <div id="shardDistribution" class="distribution"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>node_id</th>
+              <th>shard_id</th>
+              <th>owner</th>
+              <th>keys</th>
+              <th>size_bytes</th>
+              <th>read_ops</th>
+              <th>write_ops</th>
+              <th>delete_ops</th>
+            </tr>
+          </thead>
+          <tbody id="shardsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rebalance" class="panel">
+      <div class="section-heading">
+        <h2>Rebalance</h2>
+        <div class="button-row">
+          <button id="generatePlanButton" class="ghost-button" type="button">Generate Plan</button>
+          <button id="applyRebalanceButton" class="danger-button" type="button">Apply Rebalance</button>
+        </div>
+      </div>
+      <div id="rebalanceSummary" class="summary-grid"></div>
+      <div id="rebalanceMessage" class="notice"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>shard_id</th>
+              <th>from</th>
+              <th>to</th>
+              <th>size_bytes</th>
+              <th>cost</th>
+            </tr>
+          </thead>
+          <tbody id="migrationsTableBody"></tbody>
+        </table>
+      </div>
+      <pre id="applyResult" class="result-box"></pre>
+    </section>
+
+    <section id="keys" class="panel">
+      <div class="section-heading">
+        <h2>Key Explorer</h2>
+      </div>
+      <div class="form-grid">
+        <form id="putForm" class="card-form">
+          <h3>PUT</h3>
+          <label>Key <input id="putKey" type="text" autocomplete="off"></label>
+          <label>Value <textarea id="putValue" rows="4"></textarea></label>
+          <button class="primary-button" type="submit">PUT</button>
+        </form>
+
+        <form id="getForm" class="card-form">
+          <h3>GET</h3>
+          <label>Key <input id="getKey" type="text" autocomplete="off"></label>
+          <button class="primary-button" type="submit">GET</button>
+        </form>
+
+        <form id="deleteForm" class="card-form">
+          <h3>DELETE</h3>
+          <label>Key <input id="deleteKey" type="text" autocomplete="off"></label>
+          <button class="danger-button" type="submit">DELETE</button>
+        </form>
+      </div>
+      <pre id="keyResult" class="result-box"></pre>
+    </section>
+
+    <section id="logs" class="panel">
+      <div class="section-heading">
+        <h2>Logs</h2>
+        <button id="clearLogsButton" class="ghost-button" type="button">Clear Logs</button>
+      </div>
+      <div id="logPanel" class="log-panel"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

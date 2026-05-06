@@ -1,0 +1,25 @@
+<svg width="960" height="320" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">CedraDB logo</title>
+  <desc id="desc">A cedar tree integrated with stacked database disks beside the CedraDB wordmark.</desc>
+  <rect width="960" height="320" rx="32" fill="#0B1220"/>
+  <circle cx="154" cy="160" r="92" fill="#123524"/>
+  <circle cx="154" cy="160" r="92" stroke="#2DD47A" stroke-width="4"/>
+
+  <path d="M154 64L104 142H130L88 206H132L108 250H200L176 206H220L178 142H204L154 64Z" fill="#2DD47A"/>
+  <path d="M154 92L124 140H143L113 188H141L126 218H182L167 188H195L165 140H184L154 92Z" fill="#0B1220" opacity="0.24"/>
+
+  <rect x="120" y="190" width="68" height="24" rx="12" fill="#E9FFF2"/>
+  <rect x="112" y="210" width="84" height="26" rx="13" fill="#BDF8D3"/>
+  <rect x="120" y="234" width="68" height="24" rx="12" fill="#74E6A5"/>
+  <path d="M132 202H176" stroke="#0B1220" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 223H180" stroke="#0B1220" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132 246H176" stroke="#0B1220" stroke-width="5" stroke-linecap="round"/>
+
+  <text x="290" y="150" fill="#F8FAFC" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="76" font-weight="800">CedraDB</text>
+  <text x="294" y="207" fill="#9CEBBE" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="500">distributed key-value storage in C</text>
+
+  <path d="M294 230H720" stroke="#1F9E5A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="744" cy="230" r="8" fill="#2DD47A"/>
+  <circle cx="778" cy="230" r="8" fill="#74E6A5"/>
+  <circle cx="812" cy="230" r="8" fill="#BDF8D3"/>
+</svg>
