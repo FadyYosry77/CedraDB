@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="logo.svg" alt="CedraDB logo" width="720">
+</p>
 # CedarDB
 
 CedarDB is a planned distributed key-value database written in C. The project will grow into a small database system with durable storage, coordinator-based sharding, node health metrics, and a ShardFlow Optimizer for shard rebalancing.
