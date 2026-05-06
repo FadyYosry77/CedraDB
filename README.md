@@ -1,8 +1,6 @@
 <p align="center">
   <img src="logo.svg" alt="CedraDB logo" width="720">
 </p>
-# CedarDB
-
 CedarDB is a planned distributed key-value database written in C. The project will grow into a small database system with durable storage, coordinator-based sharding, node health metrics, and a ShardFlow Optimizer for shard rebalancing.
 
 Current status: the TCP node server, interactive CLI, memtable-backed storage, logical shards, per-shard WAL persistence, text SSTables, Bloom filter and sparse-index sidecars, manual compaction, coordinator routing, metrics, ShardFlow min-cost max-flow core, REBALANCE PLAN, and MVP REBALANCE APPLY are implemented. Data survives node restart through WAL and SSTable recovery. Replication, binary SSTables, and transactional/background shard migration are future steps.
